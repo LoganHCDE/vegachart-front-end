@@ -25,15 +25,6 @@ function safeBasename(name) {
   return base || 'your_data.csv';
 }
 
-function canvasToPngBlob(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('Could not encode chart as PNG'))),
-      'image/png'
-    );
-  });
-}
-
 /**
  * @param {(msg: string) => void} [onStatus]
  */
@@ -189,13 +180,13 @@ with open('${VC_PNG_PATH}', 'wb') as _vc_f:
     /* ignore */
   }
 
-  const outBlob = await canvasToPngBlob(canvas);
   const stderrText = stderrLines.join('\n').trim();
 
   return {
     ok: true,
     canvas,
-    blob: outBlob,
+    // matplotlib already wrote a PNG; reuse it instead of re-encoding the canvas.
+    blob,
     stderrText,
     outputHasError: false,
   };

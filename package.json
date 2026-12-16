@@ -1,0 +1,11 @@
+{
+  "name": "vegachart-front-end",
+  "private": true,
+  "description": "Static site for vegachart.com. Run `npm run build:css` after changing Tailwind classes and commit the output.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.input.css -o assets/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
